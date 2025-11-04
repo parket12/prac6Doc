@@ -1,0 +1,24 @@
+version: "3"
+
+services:
+  mysql:
+    image: mysql:8.0
+    restart: always
+    container_name: mysql
+    hostname: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: car_dealership1
+    ports:
+      - "2221:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - monitoring_system
+
+volumes:
+  mysql_data:
+
+networks:
+  monitoring_system:
+    external: true
